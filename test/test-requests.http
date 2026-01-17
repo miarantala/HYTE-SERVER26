@@ -1,0 +1,23 @@
+# Test HTTP requests
+### use with: REST Client extension
+
+### GET all items
+GET http://localhost:3000/items
+
+### Add new item
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{"name": "Cherry"}
+
+### Update item
+PUT http://localhost:3000/items/3
+Content-Type: application/json
+
+{"name": "Updated item name: Mango"}
+
+### Delete item
+DELETE http://localhost:3000/items/3
+
+{"message": "Item deleted successfully"}
+
