@@ -47,7 +47,7 @@ const postNewItem = (req, res) => {
   console.log('Add item request body', req.body);
   const newId = items.length > 0 ? items[items.length - 1].id + 1 : 1;
   if (!req.body.name) {
-    return res.status(400).json({message: 'Name is required'});
+    return res.status(400).json({message: 'Bad request'});
   } else {
     req.body.id = newId;
     items.push(req.body);

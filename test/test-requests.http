@@ -1,23 +1,76 @@
 # Test HTTP requests
 ### use with: REST Client extension
 
+@apiurl = http://localhost:3000/api
+
 ### GET all items
-GET http://localhost:3000/items
+GET {{apiurl}}/items
 
 ### Add new item
-POST http://localhost:3000/items
+POST {{apiurl}}/items
 Content-Type: application/json
 
 {"name": "Cherry"}
 
 ### Update item
-PUT http://localhost:3000/items/3
+PUT {{apiurl}}/items/1
 Content-Type: application/json
 
 {"name": "Updated item name: Mango"}
 
 ### Delete item
-DELETE http://localhost:3000/items/3
+DELETE {{apiurl}}/items/3
 
 {"message": "Item deleted successfully"}
 
+########################################
+### User enponts
+
+### GET all users
+GET {{apiurl}}/users
+
+### POST new user
+POST {{apiurl}}/users
+Content-Type: application/json
+
+{
+  "username": "dove",
+  "password": "password4",
+  "email": "dove@example.com"
+}
+
+### Registration FAIL (email.missing)
+POST {{apiurl}}/users
+Content-Type: application/json
+
+{
+  "username": "dove",
+  "password": "password4"
+}
+
+### User login
+POST {{apiurl}}/users/login
+Content-Type: application/json
+
+{
+  "username": "dove",
+  "password": "password4"
+}
+
+### GET user by ID
+GET {{apiurl}}/users/3
+
+### UPDATE user by ID
+PUT {{apiurl}}/users/5
+Content-Type: application/json
+
+{
+  "username": "Updated username : Clark"
+}
+
+### DELETE user by ID
+DELETE {{apiurl}}/users/1
+
+{
+  "message": "User deleted successfully"
+}
