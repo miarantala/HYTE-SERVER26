@@ -2,6 +2,8 @@
 ### use with: REST Client extension
 
 @apiurl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJ1c2VybmFtZSI6ImJvYl9icm93biIsImVtYWlsIjoiYm9iQGV4YW1wbGUuY29tIiwiY3JlYXRlZF9hdCI6IjIwMjQtMDEtMDVUMDU6NDU6MDAuMDAwWiIsInVzZXJfbGV2ZWwiOiJyZWd1bGFyIiwiaWF0IjoxNzcwNjQwODQzLCJleHAiOjE3NzA3MjcyNDN9.Eq4bYZsiNWd4j9xcGjdmSFR5uEz2WA6I7jAOoG2dj80
+### Item endpoints
 
 ### GET all items
 GET {{apiurl}}/items
@@ -10,7 +12,7 @@ GET {{apiurl}}/items
 POST {{apiurl}}/items
 Content-Type: application/json
 
-{"name": "Cherry"}
+{"name": "Cherry", "weight": 86}
 
 ### Update item
 PUT {{apiurl}}/items/1
@@ -24,7 +26,7 @@ DELETE {{apiurl}}/items/3
 {"message": "Item deleted successfully"}
 
 ########################################
-### User enponts
+### User enpoints
 
 ### GET all users
 GET {{apiurl}}/users
@@ -53,9 +55,13 @@ POST {{apiurl}}/users/login
 Content-Type: application/json
 
 {
-  "username": "dove",
-  "password": "password4"
+  "username": "bob_brown",
+  "password": "hashed_password"
 }
+
+### Get user info by token
+GET {{apiurl}}/users/me
+Authorization: Bearer {{token}}
 
 ### GET user by ID
 GET {{apiurl}}/users/3
@@ -73,4 +79,27 @@ DELETE {{apiurl}}/users/1
 
 {
   "message": "User deleted successfully"
+}
+
+#####################################
+## Diary entry endpoints
+
+### GET all diary entries
+GET {{apiurl}}/entries
+Authorization: Bearer {{token}}
+
+### GET entry by id
+GET {{apiurl}}/entries/1
+
+### POST new entry
+POST {{apiurl}}/entries
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "entry_date": "2026-02-04",
+  "mood": "super happy",
+  "weight": 65,
+  "sleep_hours": 8,
+  "notes": "Felt great today!"
 }

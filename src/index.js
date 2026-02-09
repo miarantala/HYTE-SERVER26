@@ -1,59 +1,36 @@
 import express from 'express';
-import { deleteItemById, getItemById, getItems, postNewItem, putItemById } from './items.js';
-import { deleteUserById, getUserById, getUsers, postLogin, postNewUser, putUserById } from './users.js';
+import cors from 'cors';
+import itemRouter from './routes/item-router.js';
+import userRouter from './routes/user-router.js';
+import requestLogger from './middlewares/logger.js';
+import entryRouter from './routes/entry-router.js';
 const hostname = '127.0.0.1';
 const app = express();
 const port = 3000;
 
+// enable CORS requests
+app.use(cors());
 
-// Middleware to parse JSON bodies and add request object
+// parsitaan json data pyynnöstä ja lisätään request-objektiin
 app.use(express.json());
+// tarjoillaan webbisivusto (front-end) palvelimen juuressa
+app.use('/', express.static('public'));
+// Oma loggeri middleware, käytössä koko sovelluksen laajuisesti eli käsittee kaikki http-pyynnöt
+app.use(requestLogger);
 
-// Serve static files from the 'public' directory(front-end)
-app.use(express.static('public'));
-
-
-// API route to test the server
+// API root
 app.get('/api', (req, res) => {
-  res.send('Dummy API is running');
+  res.send('Teacher example Health Diary API!');
 });
 
-
-// EDPOINTS for 'items' resource
-// GET all items route
-app.get('/api/items', getItems);
-
-// GET items based on id route
-app.get('/api/items/:id', getItemById);
-
-// PUT (update) route for items
-app.put('/api/items/:id', putItemById);
-
-// DELETE route for items
-app.delete('/api/items/:id', deleteItemById)
-
-// POST route for a new item
-app.post('/api/items', postNewItem);
+// Users resource router for all /api/users routes
+app.use('/api/users', userRouter);
+// Diary entries resource router
+app.use('/api/entries', entryRouter);
 
 
-// Endpoint for 'users' resource
-// GET all users route
-app.get('/api/users', getUsers);
-
-// POST new user
-app.post('/api/users', postNewUser);
-
-// POST user login
-app.post('/api/users/login', postLogin);
-
-// GET user by id
-app.get('/api/users/:id', getUserById);
-
-// PUT user by id
-app.put('/api/users/:id', putUserById);
-
-// DELETE user by id
-app.delete('/api/users/:id', deleteUserById);
+// Dummy items resource
+app.use('/api/items', itemRouter);
 
 app.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}/`);
