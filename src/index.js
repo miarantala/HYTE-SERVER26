@@ -4,6 +4,9 @@ import itemRouter from './routes/item-router.js';
 import userRouter from './routes/user-router.js';
 import requestLogger from './middlewares/logger.js';
 import entryRouter from './routes/entry-router.js';
+import nutritionRouter from './routes/nutrition-router.js';
+import exerciseRouter from './routes/exercise-router.js';
+import sleepRouter from './routes/sleep-router.js';
 const hostname = '127.0.0.1';
 const app = express();
 const port = 3000;
@@ -27,10 +30,15 @@ app.get('/api', (req, res) => {
 app.use('/api/users', userRouter);
 // Diary entries resource router
 app.use('/api/entries', entryRouter);
-
-
-// Dummy items resource
+// Nutrition resource router
+app.use('/api/nutrition', nutritionRouter);
+// Exercise items resource router
+app.use('/api/exercises', exerciseRouter);
+// Item resource router
 app.use('/api/items', itemRouter);
+// Sleep resource router
+app.use('/api/sleep', sleepRouter);
+
 
 app.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}/`);

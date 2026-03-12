@@ -1,7 +1,17 @@
-import {listAllEntries, findEntryById, addEntry} from "../models/entry-model.js";
+import {
+  //listAllEntries,
+  findEntryById,
+  addEntry,
+  listAllEntriesByUserId,
+  updateEntryById,
+  removeEntryById,
+} from '../models/entry-model.js';
 
 const getEntries = async (req, res) => {
-  const result = await listAllEntries();
+  // haetaan kaikkien käyttäjien merkinnät
+  //const result = await listAllEntries();
+  // haetaan kirjautuneen (token) käyttäjän omat merkinnät
+  const result = await listAllEntriesByUserId(req.user.user_id);
   if (!result.error) {
     res.json(result);
   } else {
@@ -21,7 +31,7 @@ const getEntryById = async (req, res) => {
 
 const postEntry = async (req, res) => {
   const {entry_date, mood, weight, sleep_hours, notes} = req.body;
-  // user property (and id) is added to req by authentication middleware
+  // user property (& id) is added to req by authentication middleware
   const user_id = req.user.user_id;
   if (entry_date && (weight || mood || sleep_hours || notes) && user_id) {
     const result = await addEntry({user_id, ...req.body});
@@ -37,14 +47,39 @@ const postEntry = async (req, res) => {
   }
 };
 
-const putEntry = (req, res) => {
-  // placeholder for future implementation
-  res.sendStatus(200);
+
+const putEntry = async (req, res) => {
+  try {
+    const {entry_date, mood, weight, sleep_hours, notes} = req.body;
+
+    const result = await updateEntryById(req.params.id, req.user.user_id, {
+      entry_date,
+      mood,
+      weight,
+      sleep_hours,
+      notes,
+    });
+
+    if (result?.error) {
+      return res.status(500).json(result);
+    }
+    if (result.affectedRows === 0) {
+      return res.status(404).json({message: 'Entry not found'});
+    }
+    res.json({message: 'Entry updated'});
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({message: 'Internal server error'});
+  }
 };
 
-const deleteEntry = (req, res) => {
-  // placeholder for future implementation
-  res.sendStatus(200);
+const deleteEntry = async (req, res) => {
+  const affectedRows = await removeEntryById(req.params.id, req.user.user_id);
+  if (affectedRows > 0) {
+    res.json({message: 'entry deleted'});
+  } else {
+    res.status(404).json({message: 'entry not found'});
+  }
 };
 
 export {getEntries, getEntryById, postEntry, putEntry, deleteEntry};

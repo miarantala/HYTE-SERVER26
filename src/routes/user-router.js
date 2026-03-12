@@ -1,5 +1,5 @@
 import express from 'express';
-import {getMe, getUsers, postLogin, postUser} from '../controllers/user-controller.js';
+import {getMe, getUsers, postLogin, postUser, getUserById, putUserById, deleteUserById} from '../controllers/user-controller.js';
 import { authenticateToken } from '../middlewares/authentication.js';
 
 const userRouter = express.Router();
@@ -17,9 +17,9 @@ userRouter.post('/login', postLogin);
 // Get user info based on token
 userRouter.get('/me', authenticateToken, getMe);
 
-// TODO: get user by id
-// app.get('/api/users/:id');
-// TODO: put user by id
-// TODO: delete user by id
+// GET, PUT, DELETE user by ID
+userRouter.get('/:id', authenticateToken, getUserById);
+userRouter.put('/:id', authenticateToken, putUserById);
+userRouter.delete('/:id', authenticateToken, deleteUserById);
 
 export default userRouter;

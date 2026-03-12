@@ -2,7 +2,7 @@
 ### use with: REST Client extension
 
 @apiurl = http://localhost:3000/api
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJ1c2VybmFtZSI6ImJvYl9icm93biIsImVtYWlsIjoiYm9iQGV4YW1wbGUuY29tIiwiY3JlYXRlZF9hdCI6IjIwMjQtMDEtMDVUMDU6NDU6MDAuMDAwWiIsInVzZXJfbGV2ZWwiOiJyZWd1bGFyIiwiaWF0IjoxNzcwNjQwODQzLCJleHAiOjE3NzA3MjcyNDN9.Eq4bYZsiNWd4j9xcGjdmSFR5uEz2WA6I7jAOoG2dj80
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo1LCJ1c2VybmFtZSI6Im1pa3N1IiwiZW1haWwiOiJtaWtzdUBtaWtzdS5maSIsImNyZWF0ZWRfYXQiOiIyMDI2LTAzLTEwVDExOjExOjA0LjAwMFoiLCJ1c2VyX2xldmVsIjoicmVndWxhciIsImlhdCI6MTc3MzE2MjE4MywiZXhwIjoxNzczMjQ4NTgzfQ.qXXKkEa5GnDIF8n_qiVmqoBSXnw7jrK92Ovr5Gt7u3A
 ### Item endpoints
 
 ### GET all items
@@ -55,8 +55,8 @@ POST {{apiurl}}/users/login
 Content-Type: application/json
 
 {
-  "username": "bob_brown",
-  "password": "hashed_password"
+  "username": "miksu",
+  "password": "miksu"
 }
 
 ### Get user info by token
@@ -102,4 +102,134 @@ Authorization: Bearer {{token}}
   "weight": 65,
   "sleep_hours": 8,
   "notes": "Felt great today!"
+}
+
+### UPDATE entry by ID
+PUT {{apiurl}}/entries/6
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "entry_date": "2026-02-05",
+  "mood": "Updated mood: happy",
+  "weight": 64,
+  "sleep_hours": 7,
+  "notes": "Had a good day, but felt a bit tired in the evening."
+}
+
+################################
+### Nutrition endpoints
+
+### GET all nutrition entries
+GET {{apiurl}}/nutrition
+Authorization: Bearer {{token}}
+
+
+### POST new nutrition entry
+POST {{apiurl}}/nutrition
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "meal_type": "lunch",
+  "calories": 105,
+  "notes": "Had a light salad for lunch."
+}
+
+### UPDATE nutrition entry by ID
+PUT {{apiurl}}/nutrition/6
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "meal_type": "Updated meal type: dinner",
+  "calories": 250,
+  "notes": "Had a hearty pasta dish for dinner."
+}
+
+
+### DELETE nutrition entry by ID
+DELETE {{apiurl}}/nutrition/7
+Authorization: Bearer {{token}}
+
+{
+  "message": "Nutrition entry deleted successfully"
+}
+
+################################
+### Exercise endpoints
+
+### GET all exercise entries
+GET {{apiurl}}/exercises/
+Authorization: Bearer {{token}}
+
+### POST new exercise entry
+POST {{apiurl}}/exercises
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "type": "running",
+  "duration": 30,
+  "intensity": "moderate",
+  "date": "2026-02-04"
+}
+
+### UPDATE exercise entry by ID
+PUT {{apiurl}}/exercises/8
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "type": "Updated exercise type: cycling",
+  "duration": 45,
+  "intensity": "high",
+  "date": "2026-02-05"
+}
+
+### DELETE exercise entry by ID
+DELETE {{apiurl}}/exercises/8
+Authorization: Bearer {{token}}
+
+{
+  "message": "Exercise entry deleted successfully"
+}
+
+################################
+### Sleep endpoints
+
+### GET all sleep entries
+GET {{apiurl}}/sleep
+Authorization: Bearer {{token}}
+
+### POST new sleep entry
+POST {{apiurl}}/sleep/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "sleep_start": "2026-02-04T22:30:00",
+  "sleep_end": "2026-02-05T06:30:00",
+  "quality": "good",
+  "notes": "Slept well and felt rested."
+}
+
+### UPDATE sleep entry by ID
+PUT {{apiurl}}/sleep/5
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "sleep_start": "2026-02-04T23:00:00",
+  "sleep_end": "2026-02-05T06:00:00",
+  "quality": "Updated sleep quality: fair",
+  "notes": "Had trouble falling asleep and woke up a few times during the night."
+}
+
+### DELETE sleep entry by ID
+DELETE {{apiurl}}/sleep/5
+Authorization: Bearer {{token}}
+
+{
+  "message": "Sleep entry deleted successfully"
 }
